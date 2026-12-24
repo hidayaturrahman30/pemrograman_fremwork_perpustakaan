@@ -1,25 +1,35 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">Tambah Kategori</h2>
+        <div>
+            <p class="simpus-eyebrow">SIMPUS / Manajemen / Baru</p>
+            <h2 class="simpus-title mt-1">Tambah Kategori</h2>
+            <p class="simpus-subtitle">Buat klasifikasi baru untuk koleksi buku.</p>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 rounded-lg shadow-sm">
-                <form action="{{ route('admin.categories.store') }}" method="POST">
-                    @csrf
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">Nama Kategori</label>
-                        <input type="text" name="name" value="{{ old('name') }}" required
-                               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                        @error('name')<span class="text-red-500 text-xs">{{ $message }}</span>@enderror
-                    </div>
-                    <div class="mt-4 flex justify-end space-x-2">
-                        <a href="{{ route('admin.categories.index') }}" class="px-4 py-2 border rounded-md text-sm">Batal</a>
-                        <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm hover:bg-indigo-700">Simpan</button>
-                    </div>
-                </form>
-            </div>
+    <div class="py-10">
+        <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
+            <x-alert />
+
+            <form action="{{ route('admin.categories.store') }}" method="POST" class="simpus-card overflow-hidden">
+                @csrf
+
+                <div class="border-b border-slate-200 bg-slate-50 px-6 py-5">
+                    <h3 class="font-black text-slate-900">Informasi Kategori</h3>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <label for="name" class="simpus-label">Nama Kategori *</label>
+                    <input type="text" id="name" name="name" value="{{ old('name') }}" required placeholder="Contoh: Teknologi Informasi" class="simpus-input">
+                    @error('name') <span class="simpus-error">{{ $message }}</span> @enderror
+                    <p class="mt-2 text-xs text-slate-400">Slug akan dibuat otomatis dari nama kategori.</p>
+                </div>
+
+                <div class="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-6 py-5 sm:flex-row sm:items-center sm:justify-end">
+                    <a href="{{ route('admin.categories.index') }}" class="simpus-btn simpus-btn-ghost">Batal</a>
+                    <button type="submit" class="simpus-btn simpus-btn-primary">Simpan Kategori</button>
+                </div>
+            </form>
         </div>
     </div>
 </x-app-layout>

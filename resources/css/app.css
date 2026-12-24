@@ -1,3 +1,197 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-slate-100 text-slate-800 antialiased;
+    }
+
+    ::selection {
+        @apply bg-red-600 text-white;
+    }
+
+    /* Scrollbar yang lebih halus */
+    ::-webkit-scrollbar {
+        width: 9px;
+        height: 9px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-slate-100;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply rounded-full bg-slate-300;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-slate-400;
+    }
+}
+
+@layer components {
+    /* ---------- Tombol ---------- */
+    .simpus-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-red-500/20;
+    }
+
+    .simpus-btn-sm {
+        @apply rounded-lg px-3 py-1.5 text-xs;
+    }
+
+    .simpus-btn-primary {
+        @apply bg-red-600 text-white shadow-glow hover:-translate-y-0.5 hover:bg-red-700;
+    }
+
+    .simpus-btn-dark {
+        @apply bg-slate-950 text-white shadow-sm hover:-translate-y-0.5 hover:bg-slate-800;
+    }
+
+    .simpus-btn-ghost {
+        @apply border border-slate-200 bg-white text-slate-700 hover:border-slate-900 hover:text-slate-900;
+    }
+
+    .simpus-btn-danger {
+        @apply bg-red-50 text-red-700 hover:bg-red-600 hover:text-white;
+    }
+
+    /* ---------- Kartu & permukaan ---------- */
+    .simpus-card {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm;
+    }
+
+    .simpus-card-hover {
+        @apply transition-all duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-card;
+    }
+
+    .simpus-hero {
+        @apply relative overflow-hidden rounded-3xl bg-slate-950 text-white shadow-2xl;
+    }
+
+    .simpus-nav-link {
+        @apply rounded-lg px-4 py-2.5 text-[11px] font-black uppercase tracking-widest text-slate-400 transition hover:bg-white/5 hover:text-white;
+    }
+
+    .simpus-nav-link-active {
+        @apply bg-white/5 text-white ring-1 ring-inset ring-red-600/50;
+    }
+
+    /* ---------- Tipografi ---------- */
+    .simpus-eyebrow {
+        @apply text-[11px] font-black uppercase tracking-[0.25em] text-red-600;
+    }
+
+    .simpus-eyebrow-light {
+        @apply text-[11px] font-black uppercase tracking-[0.25em] text-aqua-400;
+    }
+
+    .simpus-title {
+        @apply text-2xl font-black uppercase tracking-tight text-slate-900;
+    }
+
+    .simpus-subtitle {
+        @apply mt-1 text-sm text-slate-500;
+    }
+
+    /* ---------- Form ---------- */
+    .simpus-label {
+        @apply mb-2 block text-xs font-bold uppercase tracking-wider text-slate-600;
+    }
+
+    .simpus-input {
+        @apply block w-full rounded-xl border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-red-500 focus:bg-white focus:ring-4 focus:ring-red-500/10;
+    }
+
+    .simpus-error {
+        @apply mt-1.5 block text-xs font-semibold text-red-600;
+    }
+
+    /* ---------- Badge status ---------- */
+    .simpus-badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold;
+    }
+
+    .simpus-badge-green {
+        @apply bg-emerald-100 text-emerald-700;
+    }
+
+    .simpus-badge-amber {
+        @apply bg-amber-100 text-amber-800;
+    }
+
+    .simpus-badge-red {
+        @apply bg-red-100 text-red-700;
+    }
+
+    .simpus-badge-slate {
+        @apply bg-slate-100 text-slate-600;
+    }
+
+    /* ---------- Tabel ---------- */
+    .simpus-table-wrap {
+        @apply overflow-x-auto;
+    }
+
+    .simpus-table {
+        @apply min-w-full text-left text-sm;
+    }
+
+    .simpus-thead {
+        @apply bg-slate-950 text-[11px] font-black uppercase tracking-widest text-slate-200;
+    }
+
+    .simpus-th {
+        @apply whitespace-nowrap px-6 py-4;
+    }
+
+    .simpus-td {
+        @apply px-6 py-4 align-middle;
+    }
+
+    .simpus-row {
+        @apply border-b border-slate-100 transition-colors duration-150 hover:bg-slate-50;
+    }
+
+    /* ---------- Notifikasi ---------- */
+    .simpus-alert {
+        @apply mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm font-medium;
+    }
+
+    .simpus-alert-success {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-800;
+    }
+
+    .simpus-alert-error {
+        @apply border-red-200 bg-red-50 text-red-800;
+    }
+
+    /* ---------- Pagination ---------- */
+    .simpus-pagination {
+        @apply flex flex-wrap items-center justify-center gap-1.5;
+    }
+
+    .simpus-page {
+        @apply inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 transition hover:border-red-600 hover:text-red-600;
+    }
+
+    .simpus-page-current {
+        @apply border-red-600 bg-red-600 text-white hover:text-white;
+    }
+
+    .simpus-page-disabled {
+        @apply cursor-not-allowed opacity-40 hover:border-slate-200 hover:text-slate-600;
+    }
+}
+
+@layer utilities {
+    .simpus-grid-bg {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 28px 28px;
+    }
+}

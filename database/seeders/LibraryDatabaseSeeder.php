@@ -15,37 +15,42 @@ class LibraryDatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'name'        => 'Petugas Admin',
-            'email'       => 'admin@perpus.local',
-            'password'    => Hash::make('password123'),
-            'role'        => 'admin',
-            'member_code' => 'ADM-001',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'admin@perpus.local'],
+            [
+                'name' => 'Petugas Admin',
+                'password' => Hash::make('password123'),
+                'role' => 'admin',
+                'member_code' => 'ADM-001',
+            ],
+        );
 
-        User::create([
-            'name'        => 'Siswa Percobaan',
-            'email'       => 'member@perpus.local',
-            'password'    => Hash::make('password123'),
-            'role'        => 'member',
-            'member_code' => 'MBR-2026-001',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'member@perpus.local'],
+            [
+                'name' => 'Siswa Percobaan',
+                'password' => Hash::make('password123'),
+                'role' => 'member',
+                'member_code' => 'MBR-2026-001',
+            ],
+        );
 
-        $category = Category::create([
-            'name' => 'Teknologi Informasi',
-            'slug' => 'teknologi-informasi',
-        ]);
+        $category = Category::firstOrCreate(
+            ['slug' => 'teknologi-informasi'],
+            ['name' => 'Teknologi Informasi'],
+        );
 
-        Book::create([
-            'category_id' => $category->id,
-            'title'       => 'Dasar Pemrograman Web Modern',
-            'author'      => 'Ahmad Wijaya',
-            'publisher'   => 'Informatika Press',
-            'year'        => 2024,
-            'isbn'        => '978-602-001-1',
-            'stock'       => 2,
-            'description' => 'Panduan lengkap membuat web dinamis.',
-        ]);
+        Book::firstOrCreate(
+            ['isbn' => '978-602-001-1'],
+            [
+                'category_id' => $category->id,
+                'title' => 'Dasar Pemrograman Web Modern',
+                'author' => 'Ahmad Wijaya',
+                'publisher' => 'Informatika Press',
+                'year' => 2024,
+                'stock' => 2,
+                'description' => 'Panduan lengkap membuat web dinamis.',
+            ],
+        );
     }
 }
-

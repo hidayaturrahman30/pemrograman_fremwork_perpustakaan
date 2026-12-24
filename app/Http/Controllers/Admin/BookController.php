@@ -11,9 +11,20 @@ use Illuminate\Validation\Rule;
 
 class BookController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $books = Book::with('category')->latest()->paginate(10);
+        $books = Book::with('category')
+            ->when($request->search, function ($query, $search) {
+                $query->where(function ($query) use ($search) {
+                    $query->where('title', 'like', "%{$search}%")
+                        ->orWhere('author', 'like', "%{$search}%")
+                        ->orWhere('isbn', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
         return view('admin.books.index', compact('books'));
     }
 
@@ -25,6 +36,10 @@ class BookController extends Controller
 
     public function store(Request $request)
     {
+        if ($error = $this->coverUploadError()) {
+            return back()->withInput()->withErrors(['cover' => $error]);
+        }
+
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
             'title'       => ['required', 'string', 'max:255'],
@@ -33,7 +48,7 @@ class BookController extends Controller
             'year'        => ['required', 'digits:4', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
             'isbn'        => ['required', 'string', 'max:50', 'unique:books,isbn'],
             'stock'       => ['required', 'integer', 'min:0'],
-            'cover'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'cover'       => ['nullable', 'file', 'mimetypes:image/jpeg,image/png,image/webp,image/avif', 'max:10240'],
             'description' => ['nullable', 'string'],
         ]);
 
@@ -60,6 +75,10 @@ class BookController extends Controller
 
     public function update(Request $request, Book $book)
     {
+        if ($error = $this->coverUploadError()) {
+            return back()->withInput()->withErrors(['cover' => $error]);
+        }
+
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
             'title'       => ['required', 'string', 'max:255'],
@@ -68,7 +87,7 @@ class BookController extends Controller
             'year'        => ['required', 'digits:4', 'integer', 'min:1900', 'max:' . (date('Y') + 1)],
             'isbn'        => ['required', 'string', 'max:50', Rule::unique('books', 'isbn')->ignore($book->id)],
             'stock'       => ['required', 'integer', 'min:0'],
-            'cover'       => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'cover'       => ['nullable', 'file', 'mimetypes:image/jpeg,image/png,image/webp,image/avif', 'max:10240'],
             'description' => ['nullable', 'string'],
         ]);
 
@@ -97,5 +116,24 @@ class BookController extends Controller
         $book->delete();
 
         return redirect()->route('admin.books.index')->with('success', 'Buku berhasil dihapus.');
+    }
+
+    /**
+     * Beri pesan yang jelas saat PHP menolak unggahan sebelum Laravel menerimanya.
+     */
+    private function coverUploadError(): ?string
+    {
+        $error = $_FILES['cover']['error'] ?? null;
+
+        if ($error === null || $error === UPLOAD_ERR_OK || $error === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+
+        return match ($error) {
+            UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran gambar terlalu besar. Maksimal 10 MB.',
+            UPLOAD_ERR_PARTIAL => 'Unggahan gambar tidak lengkap. Silakan coba lagi.',
+            UPLOAD_ERR_NO_TMP_DIR, UPLOAD_ERR_CANT_WRITE => 'Folder sementara tidak bisa ditulis. Periksa izin storage.',
+            default => 'Gambar gagal diunggah. Silakan coba lagi.',
+        };
     }
 }

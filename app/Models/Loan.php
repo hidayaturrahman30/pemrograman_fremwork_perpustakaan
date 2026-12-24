@@ -8,13 +8,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Loan extends Model
 {
     protected $fillable = [
-        'user_id', 
-        'book_id', 
-        'loan_date', 
+        'user_id',
+        'book_id',
+        'loan_date',
         'due_date',
-        'return_date', 
-        'status', 
-        'fine'
+        'return_date',
+        'status',
+        'fine',
+    ];
+
+    protected $casts = [
+        'loan_date'   => 'date:Y-m-d',
+        'due_date'    => 'date:Y-m-d',
+        'return_date' => 'date:Y-m-d',
+        'fine'        => 'integer',
     ];
 
     public function user(): BelongsTo

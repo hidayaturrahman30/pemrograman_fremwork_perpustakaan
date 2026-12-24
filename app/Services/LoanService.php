@@ -14,7 +14,7 @@ class LoanService
     public function borrow(int $userId, int $bookId): Loan
     {
         return DB::transaction(function () use ($userId, $bookId) {
-            $user = User::findOrFail($userId);
+            $user = User::where('role', 'member')->findOrFail($userId);
             $book = Book::lockForUpdate()->findOrFail($bookId);
 
             if ($book->stock < 1) {
@@ -66,14 +66,14 @@ class LoanService
             $fine = 0;
             $status = 'dikembalikan';
 
-            if ($loan->due_date < now()->toDateString()) {
-                $lateDays = (int) Carbon::parse($loan->due_date)->diffInDays(now()->toDateString());
+            if ($loan->due_date->lt(today())) {
+                $lateDays = (int) $loan->due_date->diffInDays(today());
                 $fine = $lateDays * config('perpustakaan.fine_per_day', 1000);
                 $status = 'terlambat';
             }
 
             $loan->update([
-                'return_date' => now()->toDateString(),
+                'return_date' => today()->toDateString(),
                 'status'      => $status,
                 'fine'        => $fine,
             ]);
